@@ -1,0 +1,8 @@
+procedure main()
+   write(fib(10))
+end
+
+procedure fib(n)
+   if n < 2 then return n
+   return fib(n - 1) + fib(n - 2)
+end

@@ -1,0 +1,4 @@
+procedure main()
+   every i := 1 to 10 do
+      write(i, " squared is ", i ^ 2)
+end

@@ -1,0 +1,14 @@
+# Mayhem target: icont — the Icon translator (parser/linker). In-process libFuzzer harness
+# (mayhem/fuzz_icont.c) drives trans() on fuzz bytes written to a temp .icn file. The archived
+# fork shipped a file-input CLI target (/repo/bin/icont /test.icn) which collected 0 edges in
+# Mayhem cloud; libFuzzer fixes coverage collection while keeping the same target name.
+project: savantenvs/icon
+target: icont
+
+cmds:
+  - cmd: /mayhem/icont
+    libfuzzer: true
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/icont/testsuite

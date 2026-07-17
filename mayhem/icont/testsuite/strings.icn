@@ -1,0 +1,7 @@
+procedure main()
+   s := "abcdef"
+   every c := !s do writes(c)
+   write()
+   write(reverse(s))
+   write(*s)
+end
